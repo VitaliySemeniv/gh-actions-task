@@ -1,0 +1,29 @@
+name: "CI for ${{ github.actor }}"
+
+on:
+  pull_request:
+
+env:
+  # Змінна середовища на рівні workflow (вимога 3)
+  GITHUB_ACTIONS: "custom"
+
+jobs:
+  github-task-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show GITHUB_ACTIONS env
+        run: |
+          echo "GITHUB_ACTIONS (env): $GITHUB_ACTIONS"
+          echo "GITHUB_ACTIONS (expression): ${{ env.GITHUB_ACTIONS }}"
+
+      - name: Show branch and repo
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.head_ref || github.ref_name }}"
+
+      - name: Show triggering event
+        run: |
+          echo "Event name: ${{ github.event_name }}"
